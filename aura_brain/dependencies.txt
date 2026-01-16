@@ -1,0 +1,19 @@
+# Python Dependencies (AURA Brain)
+fastapi
+uvicorn
+websockets
+pydub
+faster-whisper
+edge-tts
+ollama
+starlette
+
+# System Dependencies
+ffmpeg
+ffprobe
+
+# Hardware/Device (ESP32-S3)
+ESP-IDF v5.x or newer
+ESP-Box-3 Board Support Package
+LVGL 8.x
+esp_codec_dev

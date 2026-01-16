@@ -1,0 +1,10 @@
+dependencies:
+  # The Board Support Package (Drivers for Screen, Audio, Mic)
+  espressif/esp-box-3: ^3.0.0
+
+  # The AI Speech Recognition Library
+  espressif/esp-sr: ^2.0.0
+
+  # Optional: Codec driver if not included automatically
+  espressif/esp_codec_dev: ^1.0.0
+  espressif/esp_websocket_client: '*'

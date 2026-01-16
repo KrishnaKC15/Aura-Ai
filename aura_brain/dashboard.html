@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Smart Home</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #1a1a1a; color: white; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        h1 { margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: #333; padding: 20px; border-radius: 15px; width: 140px; transition: 0.3s; }
+        .icon { font-size: 50px; margin-bottom: 10px; display: block; }
+        .status { font-weight: bold; color: #888; }
+        
+        /* ON STATES */
+        .on { background: #ffe600; color: black; box-shadow: 0 0 20px #ffe600; }
+        .on .status { color: black; }
+
+        #log { margin-top: 20px; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+
+    <h1>🏠 Aura Control</h1>
+
+    <div class="grid">
+        <div id="light-card" class="card">
+            <span class="icon">💡</span>
+            <div>Bedroom Light</div>
+            <div id="light-status" class="status">OFF</div>
+        </div>
+
+        <div id="fan-card" class="card">
+            <span class="icon">❄️</span>
+            <div>Living Room Fan</div>
+            <div id="fan-status" class="status">OFF</div>
+        </div>
+    </div>
+
+    <div id="log">Waiting for connection...</div>
+
+    <script>
+        // Connect to the same server IP
+        const ws = new WebSocket("ws://" + window.location.host + "/ws/dashboard");
+
+        ws.onopen = () => { document.getElementById("log").innerText = "✅ Connected to Aura Brain"; };
+        ws.onclose = () => { document.getElementById("log").innerText = "❌ Disconnected"; };
+
+        ws.onmessage = (event) => {
+            const command = event.data;
+            document.getElementById("log").innerText = "Received: " + command;
+
+            if (command === "LIGHT_ON") toggleDevice("light", true);
+            if (command === "LIGHT_OFF") toggleDevice("light", false);
+            if (command === "FAN_ON") toggleDevice("fan", true);
+            if (command === "FAN_OFF") toggleDevice("fan", false);
+        };
+
+        function toggleDevice(device, state) {
+            const card = document.getElementById(device + "-card");
+            const status = document.getElementById(device + "-status");
+            if (state) {
+                card.classList.add("on");
+                status.innerText = "ON";
+            } else {
+                card.classList.remove("on");
+                status.innerText = "OFF";
+            }
+        }
+    </script>
+</body>
+</html>

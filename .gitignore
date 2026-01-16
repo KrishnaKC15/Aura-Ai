@@ -1,0 +1,10 @@
+/build
+CMakeFiles/
+*.bin
+*.elf
+.sdkconfig.old
+__pycache__/
+*.wav
+*.mp3
+ffmpeg.exe
+ffprobe.exe

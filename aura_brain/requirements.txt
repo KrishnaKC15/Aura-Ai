@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+edge-tts
+pydub
+faster-whisper
+ollama
+starlette
