@@ -34,22 +34,21 @@ Aura is a local-first AI companion powered by an ESP32-S3-Box-3 for audio I/O an
 
 ---
 
-# 📂 Folder Structure (Recommended)
+# 📂 Folder Structure 
 
 ```
 AURA-AI/
-├── aura_firmware/           # ESP32 firmware
-│   ├── main/
-│   │   ├── aura_firmware.c
-│   │   ├── CMakeLists.txt
-│   │   └── idf_component.yml
-│   ├── managed_components/
-│   ├── partitions.csv
-│   └── sdkconfig
+├── main/
+│   ├── aura_firmware.c
+│   ├── CMakeLists.txt
+│   └── idf_component.yml
+├── managed_components/
+├── partitions.csv
+└── sdkconfig
 │
 └── aura_brain/              # Python backend
     ├── assets/
-    │   └── songs/           # MUSIC GOES HERE (IMPORTANT)
+    │   └── songs/           # MUSIC GOES HERE (IMPORTANT: ADD music files in these folders)
     │       ├── rap/
     │       ├── item_songs/
     │       ├── relax mixed_genre/
@@ -127,6 +126,8 @@ Server starts at:
 ```
 ws://<your-ip>:8000/ws/audio
 ```
+```
+IP can be found running *ipconfig* in terminal (use wifi IPv4)
 
 ---
 
@@ -203,26 +204,6 @@ Place this beside your `server.py`.
 
 ---
 
-# 🔒 What NOT to Upload to GitHub
-
-Do **not commit**:
-
-```
-/build
-CMakeFiles/
-*.bin
-*.elf
-.sdkconfig.old
-__pycache__/
-*.wav
-*.mp3
-ffmpeg.exe
-ffprobe.exe
-```
-
-Add these to `.gitignore`.
-
----
 
 # 📝 Developer Notes
 
@@ -234,21 +215,13 @@ Add these to `.gitignore`.
 ---
 
 # 🎬 Demo Requirements
-
-Your demo should show:
-
-1. Wake word usage
-2. Normal Q&A
-3. Smart home tag output
-4. Music playback (all categories)
-5. Stopping music
-6. UI facial animations
+View On Youtube :[Aura Ai Companion](https://youtu.be/_PPF0P-vF1o)
 
 ---
 
 # 🙌 Credits
 
-Created by **Krishna Chauhan** for 2026 Aura Submission.
+Created by **Krishna Chauhan** for 2025 Circuit Digest Competition Aura Submission.
 
 Uses:
 - ESP32‑S3‑Box‑3 (Hardware)
